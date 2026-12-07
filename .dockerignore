@@ -1,0 +1,7 @@
+.git
+.tmp
+.env
+.env.*
+data
+target
+**/.DS_Store

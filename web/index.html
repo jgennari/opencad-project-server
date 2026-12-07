@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Projects · OpenCAD</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <header class="shell">
+    <p class="brand">OpenCAD</p>
+    <h1>Projects</h1>
+    <p>Browse documents, upload changes, and recover earlier versions.</p>
+  </header>
+  <main class="shell">
+    <details id="connection" class="panel">
+      <summary>Server connection <span id="auth-state"></span></summary>
+      <form id="connect">
+        <fieldset id="connection-controls">
+          <label for="base">Server base URL</label>
+          <input id="base" type="url" required spellcheck="false" aria-describedby="base-help">
+          <p class="hint" id="base-help">Use the server URL, including any proxy prefix. Do not add <code>/api/v1</code> or <code>/projects/</code>.</p>
+          <label for="token">Bearer token (optional)</label>
+          <input id="token" type="password" autocomplete="off" spellcheck="false" aria-describedby="token-help">
+          <p class="hint" id="token-help">The token is kept for this tab session and never added to links. Leave blank to keep the saved token for this server.</p>
+          <div class="actions">
+            <button type="submit">Connect</button>
+            <button id="sign-out" type="button" class="secondary">Clear token</button>
+          </div>
+        </fieldset>
+      </form>
+    </details>
+
+    <div id="feedback">
+      <p id="status" role="status"></p>
+      <p id="error" role="alert"></p>
+    </div>
+    <noscript>This project browser needs JavaScript to connect to the server.</noscript>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="projects-heading">
+        <div class="section-head">
+          <h2 id="projects-heading">Project list</h2>
+          <button type="button" id="refresh" class="secondary">Refresh</button>
+        </div>
+        <nav id="project-nav" aria-label="Projects"><ul id="project-list" class="item-list"></ul></nav>
+        <p id="project-empty" class="hint" hidden>No projects yet.</p>
+        <form id="create" hidden>
+          <fieldset id="create-controls">
+            <label for="project-name">New project name</label>
+            <input id="project-name" required>
+            <button type="submit">Create project</button>
+          </fieldset>
+        </form>
+      </section>
+
+      <div class="workspace">
+        <section class="panel" id="documents" aria-labelledby="project-title" hidden>
+          <p class="eyebrow">Project</p>
+          <h2 id="project-title" tabindex="-1"></h2>
+          <h3>Documents</h3>
+          <nav id="document-nav" aria-label="Documents"><ul id="document-list" class="item-list"></ul></nav>
+          <p id="document-empty" class="hint" hidden>No documents yet.</p>
+          <form id="upload" hidden>
+            <fieldset id="upload-controls">
+              <legend>Upload a file</legend>
+              <label for="local-file">File</label>
+              <input id="local-file" type="file" required>
+              <label for="upload-path">Project path</label>
+              <input id="upload-path" required spellcheck="false" aria-describedby="path-help">
+              <p class="hint" id="path-help">Use a relative path, such as <code>parts/bracket.dwg</code>. Uploading to an existing path creates another version.</p>
+              <label for="upload-message">Version name (optional)</label>
+              <input id="upload-message" maxlength="200" aria-describedby="upload-message-help">
+              <p class="hint" id="upload-message-help">One line, up to 200 UTF-8 bytes.</p>
+              <button type="submit">Upload</button>
+            </fieldset>
+          </form>
+        </section>
+
+        <section class="panel" id="document" aria-labelledby="document-title" hidden>
+          <p class="eyebrow">Document</p>
+          <h2 id="document-title" tabindex="-1"></h2>
+          <p id="document-version" class="hint"></p>
+          <div class="actions">
+            <button id="open-current" type="button">Open</button>
+            <button id="download-current" type="button" class="secondary">Download</button>
+          </div>
+          <section id="preview" aria-labelledby="preview-title" hidden>
+            <h3 id="preview-title" tabindex="-1">Preview</h3>
+            <p id="preview-note" class="hint"></p>
+            <pre id="preview-text" tabindex="0" hidden></pre>
+          </section>
+          <h3>Version history</h3>
+          <p class="hint">Versions are immutable. Restoring a version makes a new current version.</p>
+          <p id="history-empty" class="hint" hidden>No revisions yet.</p>
+          <ol id="history" class="item-list"></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="restore-dialog" aria-labelledby="restore-title">
+    <h2 id="restore-title">Restore version</h2>
+    <p id="restore-description"></p>
+    <form id="restore-form">
+      <label for="restore-message">Version name (optional)</label>
+      <input id="restore-message" maxlength="200" aria-describedby="restore-message-help">
+      <p class="hint" id="restore-message-help">One line, up to 200 UTF-8 bytes.</p>
+      <div class="actions">
+        <button type="button" id="cancel-restore" class="secondary" autofocus>Cancel</button>
+        <button type="submit">Restore version</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
